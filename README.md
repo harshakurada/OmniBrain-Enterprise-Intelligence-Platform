@@ -93,7 +93,7 @@ flowchart TB
 
 ### Document ingestion workflow (`POST /api/v1/documents/upload`)
 
-Each uploaded PDF runs through this pipeline synchronously and independently — one file failing does not abort the rest of the batch (see `DocumentIngestionService._process_document`).
+Each uploaded PDF runs through this pipeline synchronously and independently — one file failing does not abort the rest of the batch (see `DocumentIngestionService._process_document`)
 
 ```mermaid
 flowchart TD
