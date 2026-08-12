@@ -68,7 +68,7 @@ flowchart TB
         VEC[("Qdrant vector index — fallback: local FAISS")]
         FS[("Local Storage — uploads/ + assets/")]
         OAI[["OpenAI API\nchat · embeddings · vision"]]
-    end
+    end .
 
     UI <-->|HTTP / JSON| ROUTER
     ROUTER --> DEPS
