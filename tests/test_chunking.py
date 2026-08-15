@@ -68,3 +68,27 @@ def test_chunk_size_and_overlap_are_configurable():
 
     assert custom_chunker.chunk_size == 123
     assert custom_chunker.chunk_overlap == 17
+
+
+def test_pipe_delimited_list_stays_in_one_chunk():
+    # "|" is a common inline delimiter (e.g. a resume's "Python | Java | C++"
+    # skills line) and must stay mergeable, not be shredded into one chunk
+    # per item, unlike a real section break ("\n\n").
+    chunker = RecursiveChunkingService(chunk_size=200, chunk_overlap=20)
+    pages = [make_page(1, "SKILLS\nPython | Java | C++ | SQL")]
+
+    chunks = chunker.chunk_document(pages)
+
+    assert len(chunks) == 1
+    assert chunks[0].content == "SKILLS\nPython | Java | C++ | SQL"
+
+
+def test_blank_line_still_splits_unrelated_sections():
+    chunker = RecursiveChunkingService(chunk_size=200, chunk_overlap=20)
+    pages = [make_page(1, "EDUCATION\nBS Computer Science\n\nSKILLS\nPython | Java")]
+
+    chunks = chunker.chunk_document(pages)
+
+    assert len(chunks) == 2
+    assert chunks[0].content == "EDUCATION\nBS Computer Science"
+    assert chunks[1].content == "SKILLS\nPython | Java"
