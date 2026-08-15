@@ -1,4 +1,5 @@
 import os
+import re
 import sys
 from datetime import datetime
 import httpx
@@ -850,17 +851,37 @@ elif st.session_state.active_tab == "Search":
                     SNIPPET_WORD_LIMIT = 45
 
                     def _make_snippet(content: str, query: str, word_limit: int = SNIPPET_WORD_LIMIT):
-                        """Returns (snippet, was_truncated). Caps at an exact word
-                        count (not characters, which only approximates word count)
-                        and centers the window on the first query-term match so the
-                        snippet is actually relevant to what was asked, instead of
-                        always showing the start of an arbitrary chunk.
+                        """Returns (snippet, was_truncated). A chunk can merge several
+                        unrelated topics into one blob (e.g. a resume's Education,
+                        Skills, and Certifications run together with no paragraph
+                        breaks), so this first splits the chunk into natural segments
+                        -- lines, bullets, pipe-separated fields, sentences -- and
+                        prefers the segment(s) that actually contain a query term over
+                        always showing the start of the chunk. Falls back to a
+                        word-count window centered on the first literal match (then to
+                        a plain head-truncation) when no segment matches.
                         """
                         words = content.split()
                         if len(words) <= word_limit:
                             return content, False
 
                         query_terms = {w.lower().strip(".,?!:;\"'()") for w in query.split() if len(w) > 3}
+
+                        segments = [s.strip() for s in re.split(r"[|•\n]|(?<=\.)\s+", content) if s.strip()]
+
+                        def _segment_score(segment: str) -> int:
+                            seg_lower = segment.lower()
+                            return sum(1 for term in query_terms if term in seg_lower)
+
+                        matching_segments = [seg for seg in segments if _segment_score(seg) > 0]
+
+                        if matching_segments:
+                            assembled_words = " ".join(matching_segments).split()
+                            truncated = len(assembled_words) > word_limit
+                            assembled_words = assembled_words[:word_limit]
+                            suffix = "…" if truncated else ""
+                            return f"{' '.join(assembled_words)}{suffix}", (truncated or len(assembled_words) < len(words))
+
                         match_idx = next(
                             (i for i, w in enumerate(words) if w.lower().strip(".,?!:;\"'()") in query_terms),
                             None,
