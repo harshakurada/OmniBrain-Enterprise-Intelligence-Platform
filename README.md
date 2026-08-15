@@ -1,6 +1,6 @@
 # OmniBrain – Agentic Multi-Modal RAG Orchestrator
 
-OmniBrain is a production-ready, multi-agent Retrieval-Augmented Generation (RAG) platform. A LangGraph-orchestrated Supervisor routes natural-language questions to specialized Retrieval, Vision, and SQL agents, synthesizes a single citation-grounded answer, and validates it through a guardrails/evaluation/observability layer — all served by a FastAPI backend with a Streamlit UI.
+OmniBrain is a production-ready, multi-agent Retrieval-Augmented Generation (RAG) platform. A LangGraph-orchestrated Supervisor routes natural-language questions to specialized Retrieval, Vision, and SQL agents, synthesizes a single citation-grounded answer, and validates it through a guardrails/evaluation/observability layer — all served by a FastAPI backend with a Streamlit UI..
 
 ---
 
@@ -68,7 +68,7 @@ flowchart TB
         VEC[("Qdrant vector index — fallback: local FAISS")]
         FS[("Local Storage — uploads/ + assets/")]
         OAI[["OpenAI API\nchat · embeddings · vision"]]
-    end
+    end .
 
     UI <-->|HTTP / JSON| ROUTER
     ROUTER --> DEPS
@@ -93,7 +93,7 @@ flowchart TB
 
 ### Document ingestion workflow (`POST /api/v1/documents/upload`)
 
-Each uploaded PDF runs through this pipeline synchronously and independently — one file failing does not abort the rest of the batch (see `DocumentIngestionService._process_document`).
+Each uploaded PDF runs through this pipeline synchronously and independently — one file failing does not abort the rest of the batch (see `DocumentIngestionService._process_document`)
 
 ```mermaid
 flowchart TD
