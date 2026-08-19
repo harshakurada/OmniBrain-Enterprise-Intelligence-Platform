@@ -8,6 +8,8 @@ OmniBrain is a production-ready, multi-agent Retrieval-Augmented Generation (RAG
 
 This project runs as two local services (FastAPI backend + Streamlit UI) rather than a single hosted app, so there is no public URL to click — run it on your own machine in under a minute:
 
+TRY LIVE DEMO: https://omnibrain-frontend.onrender.com
+
 ```bash
 git clone https://github.com/harshakurada/OmniBrain-Enterprise-Intelligence-Platform.git
 cd OmniBrain-Enterprise-Intelligence-Platform
