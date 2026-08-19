@@ -417,7 +417,15 @@ bullets(s, Inches(0.7), Inches(1.9), Inches(11.5), Inches(4.4), [
     "Both services define container-level HEALTHCHECKs; the frontend waits on the backend's healthy state before starting.",
     "Runs Qdrant-free by default via automatic FAISS fallback -- verified: both images build, report healthy, and data survives a full down/up cycle.",
     "Fail-fast startup validation catches misconfiguration (missing directories, empty DATABASE_URL, unsafe production settings) before serving traffic.",
+    "Deployed live on Render as two Docker web services (backend + frontend), provisioned from a render.yaml Blueprint.",
 ], size=14.5, color=TEXT_DARK, space_after=16)
+
+demo_box = rounded_box(s, Inches(0.7), Inches(6.15), Inches(11.5), Inches(0.62), fill=NAVY, line_color=NAVY)
+textbox(s, Inches(0.95), Inches(6.15), Inches(2.0), Inches(0.62), "LIVE DEMO", size=12,
+        color=ACCENT_2, bold=True, font=FONT_SEMI, anchor=MSO_ANCHOR.MIDDLE)
+textbox(s, Inches(2.6), Inches(6.15), Inches(9.3), Inches(0.62),
+        "https://omnibrain-frontend.onrender.com", size=13.5, color=WHITE,
+        font=FONT, anchor=MSO_ANCHOR.MIDDLE)
 footer(s, 11)
 
 
